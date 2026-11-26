@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agendamento | Petshop Patas &amp; Companhia</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script defer src="js/agendamento.js"></script>
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+        <div class="limite topo-conteudo">
+            <a class="marca" href="index.html"><span>Petshop</span> Patas &amp; Companhia</a>
+            <nav aria-label="Navegação principal">
+                <a href="index.html">Catálogo</a>
+                <a href="servicos.html">Serviços</a>
+                <a href="agendamento.html" aria-current="page">Agendamento</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo" class="limite secao" tabindex="-1">
+        <h1>Cadastro e agendamento</h1>
+        <p class="introducao" id="instrucoes">Preencha os dados do cliente e do pet, escolha um serviço e agende o horário. Use dados fictícios para testar. Os dados ficam nesta página.</p>
+        <noscript><p>Ative o JavaScript para simular o agendamento.</p></noscript>
+
+        <form id="form-agendamento" method="post" aria-describedby="instrucoes" autocomplete="off">
+            <fieldset id="campos-agendamento" class="campos" disabled>
+                <legend class="somente-leitura">Dados e agendamento</legend>
+                <fieldset class="painel grupo-formulario">
+                    <legend>Dados do cliente</legend>
+                    <div class="grade-formulario">
+                        <div>
+                            <label for="cliente-nome">Nome completo</label>
+                            <input class="form-control" id="cliente-nome" name="clienteNome" type="text" placeholder="Nome e sobrenome" pattern=".*\S.*" required>
+                        </div>
+                        <div>
+                            <label for="cpf">CPF</label>
+                            <input class="form-control" id="cpf" name="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" pattern="[0-9]{11}|[0-9]{3}[.][0-9]{3}[.][0-9]{3}-[0-9]{2}" aria-describedby="cpf-dica" required>
+                            <small id="cpf-dica">Use 11 dígitos, com ou sem pontuação.</small>
+                        </div>
+                        <div class="campo-largo">
+                            <label for="endereco">Endereço</label>
+                            <input class="form-control" id="endereco" name="endereco" type="text" placeholder="Rua, número, bairro e cidade" pattern=".*\S.*" required>
+                        </div>
+                        <div>
+                            <label for="sexo">Sexo</label>
+                            <select class="form-select" id="sexo" name="sexo" required>
+                                <option value="">Selecione</option>
+                                <option>Feminino</option>
+                                <option>Masculino</option>
+                                <option>Outro</option>
+                                <option>Prefiro não informar</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="telefone">Telefone</label>
+                            <input class="form-control" id="telefone" name="telefone" type="tel" maxlength="16" placeholder="(00) 00000-0000" aria-describedby="telefone-dica" required>
+                            <small id="telefone-dica">Inclua o DDD.</small>
+                        </div>
+                        <div class="campo-largo">
+                            <label for="email">E-mail</label>
+                            <input class="form-control" id="email" name="email" type="email" placeholder="cliente@example.com" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="painel grupo-formulario">
+                    <legend>Dados do pet</legend>
+                    <div class="grade-formulario">
+                        <div>
+                            <label for="pet-nome">Nome do pet</label>
+                            <input class="form-control" id="pet-nome" name="petNome" type="text" placeholder="Ex.: Bolinha" pattern=".*\S.*" required>
+                        </div>
+                        <div>
+                            <label for="raca">Raça</label>
+                            <input class="form-control" id="raca" name="raca" type="text" placeholder="Ex.: Sem raça definida" pattern=".*\S.*" required>
+                        </div>
+                        <div>
+                            <label for="idade">Idade em anos</label>
+                            <input class="form-control" id="idade" name="idade" type="number" min="0" max="99" step="1" aria-describedby="idade-dica" required>
+                            <small id="idade-dica">Use 0 para pets com menos de 1 ano.</small>
+                        </div>
+                        <div class="campo-largo">
+                            <label class="opcao"><input type="checkbox" name="cuidados"> O pet precisa de cuidados especiais</label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="painel grupo-formulario">
+                    <legend>Serviço e horário</legend>
+                    <div class="grade-formulario">
+                        <div>
+                            <label for="servico">Serviço</label>
+                            <select class="form-select" id="servico" name="servico" required>
+                                <option value="">Selecione</option>
+                                <option value="banho" data-loja="45" data-telebusca="65">Banho</option>
+                                <option value="tosa" data-loja="60" data-telebusca="80">Tosa</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="horario" id="horario-rotulo">Dia e horário</label>
+                            <input class="form-control" id="horario" name="horario" type="datetime-local" aria-describedby="horario-dica" required>
+                            <small id="horario-dica">Escolha um horário futuro no calendário.</small>
+                        </div>
+                        <fieldset class="modalidades campo-largo">
+                            <legend>Como o pet vai ao petshop?</legend>
+                            <label class="opcao"><input type="radio" name="modalidade" value="loja" checked required> Entrega do pet na loja</label>
+                            <label class="opcao"><input type="radio" name="modalidade" value="telebusca" required> Tele-busca no endereço informado</label>
+                        </fieldset>
+                    </div>
+                    <p class="total" id="preco" role="status">Selecione um serviço para consultar o valor.</p>
+                    <button class="btn botao botao-verde" type="submit">Confirmar agendamento</button>
+                </fieldset>
+            </fieldset>
+        </form>
+
+        <section class="painel resumo" id="resumo" aria-labelledby="resumo-titulo" tabindex="-1" hidden>
+            <h2 id="resumo-titulo">Agendamento demonstrativo concluído</h2>
+            <p id="resumo-detalhes"></p>
+        </section>
+    </main>
+
+    <footer class="rodape" id="contato">
+        <div class="limite">
+            <p><strong>Petshop Patas &amp; Companhia</strong></p>
+            <address>Contato demonstrativo <a href="mailto:contato@patasecompanhia.example">contato@patasecompanhia.example</a></address>
+            <p><a href="index.html">Catálogo</a> · <a href="servicos.html">Serviços</a> · <a href="agendamento.html">Agendamento</a></p>
+            <p>&copy; 2026 Pedro Severgnini Bittencourt · Fundamentos de Sistemas Web</p>
+        </div>
+    </footer>
+</body>
+</html>

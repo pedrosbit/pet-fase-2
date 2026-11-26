@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catálogo | Petshop Patas &amp; Companhia</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+    <script defer src="js/carrossel.js"></script>
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+        <div class="limite topo-conteudo">
+            <a class="marca" href="index.html"><span>Petshop</span> Patas &amp; Companhia</a>
+            <nav aria-label="Navegação principal">
+                <a href="index.html" aria-current="page">Catálogo</a>
+                <a href="servicos.html">Serviços</a>
+                <a href="agendamento.html">Agendamento</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+        <section class="destaque">
+            <div class="limite destaque-conteudo">
+                <div class="destaque-texto">
+                    <h1>Produtos para cães e gatos</h1>
+                    <p>Encontre acessórios, rações e itens de higiene. Para banho e tosa, agende a tele-busca ou leve seu pet à loja.</p>
+                    <div class="acoes">
+                        <a class="btn botao botao-destaque" href="#catalogo">Ver catálogo</a>
+                        <a class="btn botao botao-claro" href="agendamento.html">Agendar serviço</a>
+                    </div>
+                </div>
+                <section class="vitrine" aria-label="Produtos em destaque">
+                    <div id="carrossel-produtos" class="carousel slide">
+                        <div class="carousel-inner" id="imagens-destaque">
+                            <div class="carousel-item active">
+                                <img src="imagens/cama-redonda.jpg" alt="Cama redonda azul-marinho com almofada" width="440" height="440">
+                                <p><a href="#cama-redonda">Cama redonda</a></p>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="imagens/racao-caes.jpg" alt="Embalagem de ração seca para cães adultos com grãos ao lado" width="440" height="440">
+                                <p><a href="#racao-caes">Ração seca para cães adultos</a></p>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="imagens/tapete-higienico.jpg" alt="Tapete higiênico branco com bordas azuis" width="440" height="440">
+                                <p><a href="#tapete-higienico">Tapete higiênico</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="controles" id="controles-carrossel" hidden>
+                        <button type="button" id="anterior" aria-controls="imagens-destaque">Anterior</button>
+                        <button type="button" id="proximo" aria-controls="imagens-destaque">Próximo</button>
+                        <button type="button" id="reproducao" aria-controls="imagens-destaque" aria-pressed="false">Rotação automática</button>
+                    </div>
+                    <p class="somente-leitura" id="estado-carrossel" role="status"></p>
+                </section>
+            </div>
+        </section>
+
+        <section class="limite secao" id="catalogo">
+            <h2>Catálogo</h2>
+            <nav class="categorias" aria-label="Categorias de produtos">
+                <a href="#acessorios">Acessórios</a>
+                <a href="#racoes">Rações não perecíveis</a>
+                <a href="#higiene">Higiene e limpeza</a>
+            </nav>
+            <section class="categoria" id="acessorios">
+                <h3>Acessórios</h3>
+                <div class="produtos">
+                    <article class="produto" id="cama-redonda">
+                        <img src="imagens/cama-redonda.jpg" alt="Cama redonda azul-marinho com almofada" width="440" height="440" loading="lazy">
+                        <div>
+                            <h4>Cama redonda</h4>
+                            <p>Cama de tecido com almofada removível e 50 cm de diâmetro, para cães pequenos e gatos.</p>
+                            <strong class="valor">R$ 89,90</strong>
+                        </div>
+                    </article>
+                    <article class="produto" id="brinquedo-corda">
+                        <img src="imagens/brinquedo-corda.jpg" alt="Corda de algodão trançada com um nó em cada ponta" width="440" height="440" loading="lazy">
+                        <div>
+                            <h4>Brinquedo de corda</h4>
+                            <p>Brinquedo de algodão com dois nós para brincadeiras de puxar com cães.</p>
+                            <strong class="valor">R$ 19,90</strong>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="categoria" id="racoes">
+                <h3>Rações não perecíveis</h3>
+                <div class="produtos">
+                    <article class="produto" id="racao-caes">
+                        <img src="imagens/racao-caes.jpg" alt="Embalagem de ração seca para cães adultos com grãos ao lado" width="440" height="440" loading="lazy">
+                        <div>
+                            <h4>Ração seca para cães adultos</h4>
+                            <p>Pacote de 3 kg de ração seca em grãos para cães adultos.</p>
+                            <strong class="valor">R$ 64,90</strong>
+                        </div>
+                    </article>
+                    <article class="produto" id="racao-gatos">
+                        <img src="imagens/racao-gatos.jpg" alt="Embalagem de ração seca para gatos adultos com grãos ao lado" width="440" height="440" loading="lazy">
+                        <div>
+                            <h4>Ração seca para gatos adultos</h4>
+                            <p>Pacote de 1 kg de ração seca em grãos pequenos para gatos adultos.</p>
+                            <strong class="valor">R$ 29,90</strong>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="categoria" id="higiene">
+                <h3>Higiene e limpeza</h3>
+                <div class="produtos">
+                    <article class="produto" id="tapete-higienico">
+                        <img src="imagens/tapete-higienico.jpg" alt="Tapete higiênico branco com bordas azuis" width="440" height="440" loading="lazy">
+                        <div>
+                            <h4>Tapete higiênico</h4>
+                            <p>Pacote com 10 tapetes descartáveis de 60 × 60 cm, com camada absorvente e base impermeável.</p>
+                            <strong class="valor">R$ 39,90</strong>
+                        </div>
+                    </article>
+                    <article class="produto" id="fralda-canina">
+                        <img src="imagens/fralda-canina.jpg" alt="Fralda canina com abas adesivas e abertura para a cauda" width="440" height="440" loading="lazy">
+                        <div>
+                            <h4>Fralda descartável canina</h4>
+                            <p>Pacote com 10 fraldas tamanho P, com abertura para a cauda e abas adesivas.</p>
+                            <strong class="valor">R$ 34,90</strong>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="rodape" id="contato">
+        <div class="limite">
+            <p><strong>Petshop Patas &amp; Companhia</strong></p>
+            <address>Contato demonstrativo <a href="mailto:contato@patasecompanhia.example">contato@patasecompanhia.example</a></address>
+            <p><a href="index.html">Catálogo</a> · <a href="servicos.html">Serviços</a> · <a href="agendamento.html">Agendamento</a></p>
+            <p>&copy; 2026 Pedro Severgnini Bittencourt · Fundamentos de Sistemas Web</p>
+        </div>
+    </footer>
+</body>
+</html>
